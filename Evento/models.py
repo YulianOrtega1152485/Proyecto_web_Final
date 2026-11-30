@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.core.exceptions import ValidationError
 # Create your models here.
 class Evento(models.Model):
     nombre=models.CharField(max_length=100, blank=False, null=False)
@@ -10,6 +10,12 @@ class Evento(models.Model):
 
     class Meta:
         ordering= ["fecha"]
+        constraints=[models.CheckConstraint(condition=models.Q(cupo__gt=0), name='Evento_cupo_minimo_1',
+                                           violation_error_message="El cupo debe ser SUPERIOR a 0")]
+    # Por si se puden insertar eventos por el Admin de Django
+    #def clean(self):
+    #   if(self.cupo==0):
+    #        raise ValidationError({'cupo':"El cupo debe ser SUPERIOR a 0"})
 
     def __str__(self):
         return f"{self.nombre}-{self.fecha}-{self.lugar}"
