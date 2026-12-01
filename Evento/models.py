@@ -27,3 +27,37 @@ class Asistente(models.Model):
 
     def __str__(self):
         return self.nombre
+
+class Inscripcion(models.Model):
+    evento=models.ForeignKey(Evento,on_delete=models.PROTECT, related_name='inscripciones' ,blank=False, null=False)
+    asistente=models.ForeignKey(Asistente,on_delete=models.PROTECT, related_name='inscripciones', blank=False, null=False)
+    fecha_inscripcion=models.DateField(auto_now_add=True)
+    asistio=models.BooleanField(default=False)
+
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['asistente','evento'], name="inscripcion_eventos_asistente_unico")]
+
+    #Por si se puden insertar inscripciones por el Admin de Django
+    #def clean(self):
+    #    if self.evento_id is not None and self.asistente_id is not None:
+    #        existe_inscripcion= Inscripcion.objects.filter(
+    #            evento=self.evento_id,
+    #            asistente=self.asistente_id
+    #        ).exclude(pk=self.pk).exists()
+    #       if existe_inscripcion:
+    #           raise ValidationError("Lo siento ya estas inscrito a este evento")
+    #
+    #        evento= Evento.objects.filter(pk=self.evento_id).first()
+    #        if evento is None:
+    #            return
+    #        if not self._state.adding:
+    #            evento_anterior_id=Inscripcion.objects.filter(pk=self.pk).values_list("evento_id",flat=True)
+    #            if evento_anterior_id ==self.evento_id:
+    #                return
+    #
+    #        if evento.inscripciones.count()>=evento.cupo:
+    #            raise ValidationError("Lo siento no hay cupo en este evento")
+        
+    
+    def __str__(self):
+        return f"{self.evento.nombre}-{self.asistente.nombre}"
