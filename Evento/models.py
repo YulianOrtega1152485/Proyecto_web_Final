@@ -1,12 +1,13 @@
 from django.db import models
 from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator
 # Create your models here.
 class Evento(models.Model):
     nombre=models.CharField(max_length=100, blank=False, null=False)
     descripcion=models.CharField(max_length=250, blank=True, null= False)
     fecha=models.DateTimeField(blank=False,null=False)
     lugar=models.CharField(max_length=300)
-    cupo= models.PositiveIntegerField(blank=False, null=False)
+    cupo= models.PositiveIntegerField(blank=False, null=False, validators=[MinValueValidator(1)])
 
     class Meta:
         ordering= ["fecha"]
