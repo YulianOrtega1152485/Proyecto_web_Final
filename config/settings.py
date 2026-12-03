@@ -146,6 +146,6 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API del grupo",  # cámbialo por el nombre de tu proyecto
+    "TITLE": "Eventos y Talleres",  # cámbialo por el nombre de tu proyecto
     "VERSION": "1.0.0",
 }
