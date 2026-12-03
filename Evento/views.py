@@ -6,16 +6,18 @@ from .models import Evento, Asistente, Inscripcion
 from .serializer import EventoSerializer, AsistenteSerializer, InscripcionSerializer
 
 class EventoViewSet(ModelViewSet):
-    queryset=Evento.objects.order_by("pk")
-    serializer_class=EventoSerializer
+    queryset=Evento.objects.order_by("pk")# origen del evento y el orden
+    serializer_class=EventoSerializer# serilizador para leer devolver datos
 
-    filter_backends=[DjangoFilterBackend,SearchFilter,OrderingFilter]
+    filter_backends=[DjangoFilterBackend,SearchFilter,OrderingFilter]# activa los filtros
     filterset_fields={"lugar":["exact"],
                        "fecha":["date__gte","date__lte"],
-                      }
-    ordering_fields=["fecha","cupo"]
+                      }# campos q aceptan filtro
+    ordering_fields=["fecha","cupo"]# campos para ordenar
     ordering=["fecha"]
-    search_fields=["nombre","descripcion"]
+    search_fields=["nombre","descripcion"]# campos de busqueda
+
+    
 
 class AsistenteViewSet(ModelViewSet):
     queryset=Asistente.objects.order_by("pk")
